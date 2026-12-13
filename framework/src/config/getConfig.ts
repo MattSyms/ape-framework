@@ -2,10 +2,10 @@ import { getPropertyEnvVar } from './getPropertyEnvVar.js'
 import { parseProperty } from './parseProperty.js'
 import { readFile } from './readFile.js'
 import { validatePropertyName } from './validatePropertyName.js'
-import type { Config } from './Config.js'
-import type { Properties } from './Properties.js'
 import type { Args } from '../cli/Args.js'
 import type { Env } from '../env/Env.js'
+import type { Config } from './Config.js'
+import type { Properties } from './Properties.js'
 
 const getConfig = <Type extends Config>(params: {
   properties: Properties<Type>,
@@ -26,7 +26,7 @@ const getConfig = <Type extends Config>(params: {
 
   const config: Config = {}
 
-  for (const name in params.properties) {
+  for (const name of Object.keys(params.properties)) {
     validatePropertyName(name)
 
     config[name] = parseProperty(

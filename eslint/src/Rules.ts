@@ -1,5 +1,6 @@
 type Rules<Prefix extends string> = Record<
-  `${Prefix}${string}`, 'off' | ['error', ...any[]]
+  `${Prefix}${string}`,
+  'off' | ['error', ...any[]]
 >
 
 export {

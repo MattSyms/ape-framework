@@ -1,21 +1,6 @@
 import type { Rules } from '../Rules.js'
 
 const stylisticRules: Rules<'stylistic/'> = {
-  'stylistic/array-bracket-newline': [
-    'error',
-    'consistent',
-  ],
-  'stylistic/array-bracket-spacing': [
-    'error',
-    'never',
-  ],
-  'stylistic/array-element-newline': [
-    'error',
-    {
-      consistent: true,
-      multiline: true,
-    },
-  ],
   'stylistic/arrow-parens': [
     'error',
     'always',
@@ -71,17 +56,10 @@ const stylisticRules: Rules<'stylistic/'> = {
     'error',
     'always',
   ],
-  'stylistic/function-call-argument-newline': [
-    'error',
-    'consistent',
-  ],
+  'stylistic/exp-jsx-props-style': 'off',
   'stylistic/function-call-spacing': [
     'error',
     'never',
-  ],
-  'stylistic/function-paren-newline': [
-    'error',
-    'multiline-arguments',
   ],
   'stylistic/generator-star-spacing': [
     'error',
@@ -116,9 +94,10 @@ const stylisticRules: Rules<'stylistic/'> = {
   'stylistic/jsx-newline': 'off',
   'stylistic/jsx-one-expression-per-line': 'off',
   'stylistic/jsx-pascal-case': 'off',
-  'stylistic/jsx-props-style': 'off',
   'stylistic/jsx-quotes': 'off',
   'stylistic/jsx-self-closing-comp': 'off',
+  'stylistic/jsx-shorthand-boolean': 'off',
+  'stylistic/jsx-shorthand-fragment': 'off',
   'stylistic/jsx-tag-spacing': 'off',
   'stylistic/jsx-wrap-multilines': 'off',
   'stylistic/key-spacing': [
@@ -147,6 +126,23 @@ const stylisticRules: Rules<'stylistic/'> = {
   'stylistic/lines-between-class-members': [
     'error',
     'always',
+  ],
+  'stylistic/list-style': [
+    'error',
+    {
+      empty: 'never',
+      singleLine: {
+        spacing: 'never',
+      },
+      multiLine: {},
+      overrides: {
+        '{}': {
+          singleLine: {
+            spacing: 'always',
+          },
+        },
+      },
+    },
   ],
   'stylistic/max-len': [
     'error',
@@ -224,23 +220,6 @@ const stylisticRules: Rules<'stylistic/'> = {
   'stylistic/nonblock-statement-body-position': [
     'error',
     'beside',
-  ],
-  'stylistic/object-curly-newline': [
-    'error',
-    {
-      consistent: true,
-      multiline: true,
-    },
-  ],
-  'stylistic/object-curly-spacing': [
-    'error',
-    'always',
-  ],
-  'stylistic/object-property-newline': [
-    'error',
-    {
-      allowAllPropertiesOnSameLine: true,
-    },
   ],
   'stylistic/one-var-declaration-per-line': [
     'error',

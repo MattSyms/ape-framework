@@ -59,7 +59,9 @@ const baseRules: Rules<''> = {
   'grouped-accessor-pairs': [
     'error',
   ],
-  'guard-for-in': 'off',
+  'guard-for-in': [
+    'error',
+  ],
   'id-denylist': [
     'error',
   ],
@@ -466,6 +468,9 @@ const baseRules: Rules<''> = {
   ],
   'no-void': [
     'error',
+    {
+      allowAsStatement: true,
+    },
   ],
   'no-warning-comments': 'off',
   'no-with': [
@@ -518,7 +523,9 @@ const baseRules: Rules<''> = {
   'prefer-template': [
     'error',
   ],
-  'preserve-caught-error': 'off',
+  'preserve-caught-error': [
+    'error',
+  ],
   'radix': [
     'error',
   ],

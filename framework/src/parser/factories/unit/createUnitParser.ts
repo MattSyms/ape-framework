@@ -1,8 +1,8 @@
 import { ParseError } from '../../errors/ParseError.js'
 import { parseNumber } from '../../parseNumber.js'
 import { parseString } from '../../parseString.js'
-import type { Unit } from './Unit.js'
 import type { Parser } from '../../Parser.js'
+import type { Unit } from './Unit.js'
 
 const createUnitParser = (params: {
   type: string,

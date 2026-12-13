@@ -1,18 +1,14 @@
-import { fromURL } from 'cheerio'
+import plugin from '@stylistic/eslint-plugin'
 
-const getStylisticRules = async (): Promise<string[]> => {
-  const rules: string[] = []
-
-  const $ = await fromURL(
-    'https://eslint.style/rules',
-  )
-
-  $('div.vp-doc tr a')
-    .each((index, element) => {
-      rules.push(`stylistic/${$(element).text()}`)
+const getStylisticRules = (): string[] => {
+  return Object.entries(plugin.rules)
+    .filter(([, rule]) => {
+      return !rule.meta?.deprecated
     })
-
-  return rules.sort()
+    .map(([name]) => {
+      return `stylistic/${name}`
+    })
+    .sort()
 }
 
 export {

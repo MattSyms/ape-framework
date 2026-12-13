@@ -1,5 +1,6 @@
 import stylisticPlugin from '@stylistic/eslint-plugin'
-import importPlugin from 'eslint-plugin-import'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import importPlugin from 'eslint-plugin-import-x'
 import vuePlugin from 'eslint-plugin-vue'
 import typescriptPlugin from 'typescript-eslint'
 import vueParser from 'vue-eslint-parser'
@@ -35,6 +36,11 @@ const vue = (): Config => {
         },
         extraFileExtensions: ['.vue'],
       },
+    },
+    settings: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver(),
+      ],
     },
     rules: {
       ...baseRules,

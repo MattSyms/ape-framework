@@ -1,22 +1,14 @@
-import { fromURL } from 'cheerio'
+import plugin from '@typescript-eslint/eslint-plugin'
 
-const getTypescriptRules = async (): Promise<string[]> => {
-  const rules: string[] = []
-
-  const $ = await fromURL(
-    'https://typescript-eslint.io/rules/',
-  )
-
-  $('div.theme-doc-markdown tr')
-    .filter((index, element) => {
-      return $(element).find('td[title=deprecated]').length === 0
+const getTypescriptRules = (): string[] => {
+  return Object.entries(plugin.rules)
+    .filter(([, rule]) => {
+      return !rule.meta.deprecated
     })
-    .find('a')
-    .each((index, element) => {
-      rules.push($(element).text().replace('@typescript-eslint', 'typescript'))
+    .map(([name]) => {
+      return `typescript/${name}`
     })
-
-  return rules.sort()
+    .sort()
 }
 
 export {

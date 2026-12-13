@@ -105,8 +105,13 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-extraneous-class': [
     'error',
   ],
-  'typescript/no-floating-promises': 'off',
+  'typescript/no-floating-promises': [
+    'error',
+  ],
   'typescript/no-for-in-array': [
+    'error',
+  ],
+  'typescript/no-generated-empty-object-type': [
     'error',
   ],
   'typescript/no-implied-eval': [
@@ -122,9 +127,6 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/no-invalid-void-type': [
-    'error',
-  ],
-  'typescript/no-loop-func': [
     'error',
   ],
   'typescript/no-magic-numbers': 'off',
@@ -162,9 +164,6 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/no-require-imports': [
-    'error',
-  ],
-  'typescript/no-restricted-imports': [
     'error',
   ],
   'typescript/no-restricted-types': [
@@ -207,7 +206,13 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-unsafe-argument': 'off',
   'typescript/no-unsafe-assignment': 'off',
   'typescript/no-unsafe-call': 'off',
+  'typescript/no-unsafe-class-instance-assignment': [
+    'error',
+  ],
   'typescript/no-unsafe-declaration-merging': [
+    'error',
+  ],
+  'typescript/no-unsafe-enum-assignment': [
     'error',
   ],
   'typescript/no-unsafe-enum-comparison': [
@@ -327,7 +332,9 @@ const typescriptRules: Rules<'typescript/'> = {
   ],
   'typescript/strict-boolean-expressions': 'off',
   'typescript/strict-void-return': 'off',
-  'typescript/switch-exhaustiveness-check': 'off',
+  'typescript/switch-exhaustiveness-check': [
+    'error',
+  ],
   'typescript/triple-slash-reference': [
     'error',
   ],

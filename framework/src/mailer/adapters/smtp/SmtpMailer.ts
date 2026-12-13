@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer'
+import { createTransport } from 'nodemailer'
 import { getTls } from '../../../tls/getTls.js'
 import { getIcalendar } from '../../getIcalendar.js'
 import { Mailer } from '../../Mailer.js'
@@ -23,7 +23,7 @@ class SmtpMailer extends Mailer {
   }) {
     super()
 
-    this.transporter = nodemailer.createTransport({
+    this.transporter = createTransport({
       host: params.host,
       port: params.port,
       secure: params.secure ?? false,

@@ -1,22 +1,14 @@
-import { fromURL } from 'cheerio'
+import plugin from 'eslint-plugin-vue'
 
-const getVueRules = async (): Promise<string[]> => {
-  const rules: string[] = []
-
-  const $ = await fromURL(
-    'https://eslint.vuejs.org/rules/',
-  )
-
-  $('main.main table')
-    .filter((index) => {
-      return index < 5
+const getVueRules = (): string[] => {
+  return Object.entries(plugin.rules)
+    .filter(([, rule]) => {
+      return !rule.meta.deprecated
     })
-    .find('td:first-child')
-    .each((index, element) => {
-      rules.push($(element).text())
+    .map(([name]) => {
+      return `vue/${name}`
     })
-
-  return rules.sort()
+    .sort()
 }
 
 export {

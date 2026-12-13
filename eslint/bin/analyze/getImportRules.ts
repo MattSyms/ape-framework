@@ -1,22 +1,14 @@
-import { fromURL } from 'cheerio'
+import { rules } from 'eslint-plugin-import-x'
 
-const getImportRules = async (): Promise<string[]> => {
-  const rules: string[] = []
-
-  const $ = await fromURL(
-    'https://github.com/import-js/eslint-plugin-import',
-  )
-
-  $('article.markdown-body tbody tr')
-    .filter((index, element) => {
-      return !$(element).text().includes('❌')
+const getImportRules = (): string[] => {
+  return Object.entries(rules)
+    .filter(([, rule]) => {
+      return !rule.meta.deprecated
     })
-    .find('td:first-child')
-    .each((index, element) => {
-      rules.push(`import/${$(element).text()}`)
+    .map(([name]) => {
+      return `import/${name}`
     })
-
-  return rules.sort()
+    .sort()
 }
 
 export {

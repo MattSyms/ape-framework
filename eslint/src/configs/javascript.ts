@@ -1,5 +1,5 @@
 import stylisticPlugin from '@stylistic/eslint-plugin'
-import importPlugin from 'eslint-plugin-import'
+import importPlugin from 'eslint-plugin-import-x'
 import { getGlobals } from '../getGlobals.js'
 import { baseRules } from '../rules/base.js'
 import { importRules } from '../rules/import.js'

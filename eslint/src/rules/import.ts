@@ -1,6 +1,14 @@
 import type { Rules } from '../Rules.js'
 
 const importRules: Rules<'import/'> = {
+  'import/avoid-barrel-files': [
+    'error',
+  ],
+  'import/avoid-importing-barrel-files': 'off',
+  'import/avoid-namespace-import': 'off',
+  'import/avoid-re-export-all': [
+    'error',
+  ],
   'import/consistent-type-specifier-style': [
     'error',
     'prefer-top-level',
@@ -9,10 +17,6 @@ const importRules: Rules<'import/'> = {
     'error',
   ],
   'import/dynamic-import-chunkname': 'off',
-  'import/enforce-node-protocol-usage': [
-    'error',
-    'always',
-  ],
   'import/export': [
     'error',
   ],
@@ -90,12 +94,29 @@ const importRules: Rules<'import/'> = {
   'import/no-nodejs-modules': 'off',
   'import/no-relative-packages': 'off',
   'import/no-relative-parent-imports': 'off',
+  'import/no-rename-default': [
+    'error',
+    {
+      whitelist: [
+        '@stylistic/eslint-plugin',
+        'eslint-plugin-import-x',
+        'eslint-plugin-vue',
+        'typescript-eslint',
+        'vue-eslint-parser',
+      ],
+    },
+  ],
   'import/no-restricted-paths': 'off',
   'import/no-self-import': [
     'error',
   ],
+  'import/no-self-package-import': [
+    'error',
+  ],
   'import/no-unassigned-import': 'off',
-  'import/no-unresolved': 'off',
+  'import/no-unresolved': [
+    'error',
+  ],
   'import/no-unused-modules': 'off',
   'import/no-useless-path-segments': [
     'error',
@@ -109,11 +130,11 @@ const importRules: Rules<'import/'> = {
       'groups': [
         'builtin',
         'external',
-        'unknown',
         'internal',
         'parent',
-        'index',
         'sibling',
+        'index',
+        'unknown',
         'object',
         'type',
       ],
@@ -128,9 +149,11 @@ const importRules: Rules<'import/'> = {
         types: 'types-last',
       },
       'newlines-between': 'never',
+      'warnOnUnassignedImports': true,
     },
   ],
   'import/prefer-default-export': 'off',
+  'import/prefer-namespace-import': 'off',
   'import/unambiguous': 'off',
 }
 

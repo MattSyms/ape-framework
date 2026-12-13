@@ -1,4 +1,8 @@
 const vueRules = {
+  'vue/array-bracket-newline': 'off',
+  'vue/array-bracket-spacing': 'off',
+  'vue/array-element-newline': 'off',
+  'vue/arrow-spacing': 'off',
   'vue/attribute-hyphenation': [
     'error',
   ],
@@ -16,9 +20,15 @@ const vueRules = {
   'vue/block-order': [
     'error',
   ],
+  'vue/block-spacing': 'off',
   'vue/block-tag-newline': [
     'error',
   ],
+  'vue/brace-style': 'off',
+  'vue/camelcase': 'off',
+  'vue/comma-dangle': 'off',
+  'vue/comma-spacing': 'off',
+  'vue/comma-style': 'off',
   'vue/comment-directive': [
     'error',
   ],
@@ -49,12 +59,16 @@ const vueRules = {
   'vue/define-props-destructuring': [
     'error',
   ],
+  'vue/dot-location': 'off',
+  'vue/dot-notation': 'off',
   'vue/enforce-style-attribute': [
     'error',
   ],
+  'vue/eqeqeq': 'off',
   'vue/first-attribute-linebreak': [
     'error',
   ],
+  'vue/func-call-spacing': 'off',
   'vue/html-button-has-type': [
     'error',
   ],
@@ -88,6 +102,8 @@ const vueRules = {
   'vue/jsx-uses-vars': [
     'error',
   ],
+  'vue/key-spacing': 'off',
+  'vue/keyword-spacing': 'off',
   'vue/match-component-file-name': [
     'error',
   ],
@@ -97,6 +113,7 @@ const vueRules = {
   'vue/max-attributes-per-line': [
     'error',
   ],
+  'vue/max-len': 'off',
   'vue/max-lines-per-block': [
     'error',
   ],
@@ -112,6 +129,7 @@ const vueRules = {
   'vue/multiline-html-element-content-newline': [
     'error',
   ],
+  'vue/multiline-ternary': 'off',
   'vue/mustache-interpolation-spacing': [
     'error',
   ],
@@ -137,7 +155,15 @@ const vueRules = {
   'vue/no-computed-properties-in-data': [
     'error',
   ],
+  'vue/no-console': 'off',
+  'vue/no-constant-condition': 'off',
+  'vue/no-content-outside-block': [
+    'error',
+  ],
   'vue/no-custom-modifiers-on-v-model': [
+    'error',
+  ],
+  'vue/no-define-model-default': [
     'error',
   ],
   'vue/no-deprecated-data-object-declaration': [
@@ -165,6 +191,9 @@ const vueRules = {
     'error',
   ],
   'vue/no-deprecated-html-element-is': [
+    'error',
+  ],
+  'vue/no-deprecated-html-elements': [
     'error',
   ],
   'vue/no-deprecated-inline-template': [
@@ -221,15 +250,19 @@ const vueRules = {
   'vue/no-empty-component-block': [
     'error',
   ],
+  'vue/no-empty-pattern': 'off',
   'vue/no-export-in-script-setup': [
     'error',
   ],
   'vue/no-expose-after-await': [
     'error',
   ],
+  'vue/no-extra-parens': 'off',
+  'vue/no-implicit-coercion': 'off',
   'vue/no-import-compiler-macros': [
     'error',
   ],
+  'vue/no-irregular-whitespace': 'off',
   'vue/no-lifecycle-after-await': [
     'error',
   ],
@@ -239,6 +272,7 @@ const vueRules = {
   'vue/no-lone-template': [
     'error',
   ],
+  'vue/no-loss-of-precision': 'off',
   'vue/no-multi-spaces': [
     'error',
   ],
@@ -254,6 +288,7 @@ const vueRules = {
   'vue/no-mutating-props': [
     'error',
   ],
+  'vue/no-negated-condition': 'off',
   'vue/no-negated-v-if-condition': [
     'error',
   ],
@@ -261,6 +296,9 @@ const vueRules = {
     'error',
   ],
   'vue/no-potential-component-option-typo': [
+    'error',
+  ],
+  'vue/no-props-shadow': [
     'error',
   ],
   'vue/no-ref-as-operand': [
@@ -308,6 +346,7 @@ const vueRules = {
   'vue/no-restricted-static-attribute': [
     'error',
   ],
+  'vue/no-restricted-syntax': 'off',
   'vue/no-restricted-v-bind': [
     'error',
   ],
@@ -320,6 +359,9 @@ const vueRules = {
   'vue/no-setup-props-reactivity-loss': [
     'error',
   ],
+  'vue/no-shadow-native-events': [
+    'error',
+  ],
   'vue/no-shared-component-data': [
     'error',
   ],
@@ -329,6 +371,7 @@ const vueRules = {
   'vue/no-spaces-around-equal-signs-in-attribute': [
     'error',
   ],
+  'vue/no-sparse-arrays': 'off',
   'vue/no-static-inline-styles': [
     'error',
   ],
@@ -381,6 +424,7 @@ const vueRules = {
   'vue/no-use-v-if-with-v-for': [
     'error',
   ],
+  'vue/no-useless-concat': 'off',
   'vue/no-useless-mustaches': [
     'error',
   ],
@@ -390,16 +434,10 @@ const vueRules = {
   'vue/no-useless-v-bind': [
     'error',
   ],
-  'vue/no-v-for-template-key': [
-    'error',
-  ],
   'vue/no-v-for-template-key-on-child': [
     'error',
   ],
   'vue/no-v-html': [
-    'error',
-  ],
-  'vue/no-v-model-argument': [
     'error',
   ],
   'vue/no-v-text': [
@@ -411,9 +449,14 @@ const vueRules = {
   'vue/no-watch-after-await': [
     'error',
   ],
+  'vue/object-curly-newline': 'off',
+  'vue/object-curly-spacing': 'off',
+  'vue/object-property-newline': 'off',
+  'vue/object-shorthand': 'off',
   'vue/one-component-per-file': [
     'error',
   ],
+  'vue/operator-linebreak': 'off',
   'vue/order-in-components': [
     'error',
   ],
@@ -441,6 +484,7 @@ const vueRules = {
   'vue/prefer-single-event-payload': [
     'error',
   ],
+  'vue/prefer-template': 'off',
   'vue/prefer-true-attribute-shorthand': [
     'error',
   ],
@@ -453,6 +497,7 @@ const vueRules = {
   'vue/prop-name-casing': [
     'error',
   ],
+  'vue/quote-props': 'off',
   'vue/require-component-is': [
     'error',
   ],
@@ -528,9 +573,13 @@ const vueRules = {
     'error',
   ],
   'vue/sort-keys': 'off',
+  'vue/space-in-parens': 'off',
+  'vue/space-infix-ops': 'off',
+  'vue/space-unary-ops': 'off',
   'vue/static-class-names-order': [
     'error',
   ],
+  'vue/template-curly-spacing': 'off',
   'vue/this-in-template': [
     'error',
   ],
@@ -570,9 +619,6 @@ const vueRules = {
   'vue/valid-define-props': [
     'error',
   ],
-  'vue/valid-model-definition': [
-    'error',
-  ],
   'vue/valid-next-tick': [
     'error',
   ],
@@ -580,9 +626,6 @@ const vueRules = {
     'error',
   ],
   'vue/valid-v-bind': [
-    'error',
-  ],
-  'vue/valid-v-bind-sync': [
     'error',
   ],
   'vue/valid-v-cloak': [

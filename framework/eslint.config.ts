@@ -1,5 +1,5 @@
-import { javascript } from '@apeframework/eslint/configs/javascript'
-import { typescript } from '@apeframework/eslint/configs/typescript'
+import { javascript } from '../eslint/src/configs/javascript.js'
+import { typescript } from '../eslint/src/configs/typescript.js'
 
 const config = [
   {

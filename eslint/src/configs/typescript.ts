@@ -1,9 +1,12 @@
 import stylisticPlugin from '@stylistic/eslint-plugin'
-import importPlugin from 'eslint-plugin-import'
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
+import importPlugin from 'eslint-plugin-import-x'
+import nodePlugin from 'eslint-plugin-n'
 import typescriptPlugin from 'typescript-eslint'
 import { getGlobals } from '../getGlobals.js'
 import { baseRules } from '../rules/base.js'
 import { importRules } from '../rules/import.js'
+import { nodeRules } from '../rules/node.js'
 import { stylisticRules } from '../rules/stylistic.js'
 import { typescriptRules } from '../rules/typescript.js'
 import { typescriptDisabledRules } from '../rules/typescriptDisabled.js'
@@ -15,6 +18,7 @@ const typescript = (globals?: Globals): Config => {
   return {
     plugins: {
       'import': importPlugin,
+      'node': nodePlugin,
       'stylistic': stylisticPlugin,
       'typescript': typescriptPlugin.plugin,
     },
@@ -30,9 +34,15 @@ const typescript = (globals?: Globals): Config => {
         },
       },
     },
+    settings: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver(),
+      ],
+    },
     rules: {
       ...baseRules,
       ...importRules,
+      ...nodeRules,
       ...stylisticRules,
       ...typescriptGloballyDisabledRules,
       ...typescriptDisabledRules,
