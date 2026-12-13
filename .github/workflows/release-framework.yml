@@ -32,8 +32,9 @@ jobs:
           registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
-        working-directory: ./framework
-        run: yarn
+        run: |
+          yarn --cwd eslint install
+          yarn --cwd framework install
 
       - name: Compile
         working-directory: ./framework
