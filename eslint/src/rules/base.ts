@@ -466,12 +466,7 @@ const baseRules: Rules<''> = {
   'no-var': [
     'error',
   ],
-  'no-void': [
-    'error',
-    {
-      allowAsStatement: true,
-    },
-  ],
+  'no-void': ['error'],
   'no-warning-comments': 'off',
   'no-with': [
     'error',

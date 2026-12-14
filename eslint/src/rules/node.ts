@@ -5,9 +5,7 @@ const nodeRules: Rules<'node/'> = {
     'error',
   ],
   'node/exports-style': 'off',
-  'node/file-extension-in-import': [
-    'error',
-  ],
+  'node/file-extension-in-import': 'off',
   'node/global-require': 'off',
   'node/handle-callback-err': [
     'error',

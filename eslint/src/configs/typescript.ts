@@ -42,7 +42,7 @@ const typescript = (globals?: Globals): Config => {
     rules: {
       ...baseRules,
       ...importRules,
-      ...nodeRules,
+      ...globals === 'browser' ? {} : nodeRules,
       ...stylisticRules,
       ...typescriptGloballyDisabledRules,
       ...typescriptDisabledRules,

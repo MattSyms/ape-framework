@@ -105,9 +105,7 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-extraneous-class': [
     'error',
   ],
-  'typescript/no-floating-promises': [
-    'error',
-  ],
+  'typescript/no-floating-promises': 'off',
   'typescript/no-for-in-array': [
     'error',
   ],
