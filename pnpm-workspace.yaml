@@ -1,0 +1,9 @@
+packages:
+  - eslint
+  - framework
+
+allowBuilds:
+  argon2: true
+  esbuild: true
+  msgpackr-extract: true
+  sqlite3: true

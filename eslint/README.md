@@ -9,7 +9,7 @@ GitHub repository: [MattSyms/ape-framework](https://github.com/MattSyms/ape-fram
 ## Installation
 
 ```
-yarn add @apeframework/eslint --dev
+pnpm add -D @apeframework/eslint
 ```
 
 ## Usage (`eslint.config.js`)
@@ -102,31 +102,31 @@ export {
 Install dependencies:
 
 ```
-yarn
+pnpm install
 ```
 
 Update dependencies:
 
 ```
-yarn update
+pnpm update
 ```
 
 Analyze rules:
 
 ```
-yarn analyze
+pnpm analyze
 ```
 
 Compile:
 
 ```
-yarn compile
+pnpm compile
 ```
 
 Lint:
 
 ```
-yarn lint
+pnpm lint
 ```
 
 ## Release:

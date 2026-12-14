@@ -9,7 +9,7 @@ GitHub repository: [MattSyms/ape-framework](https://github.com/MattSyms/ape-fram
 ## Installation
 
 ```
-yarn add apeframework
+pnpm add apeframework
 ```
 
 ## Development
@@ -17,25 +17,25 @@ yarn add apeframework
 Install dependencies:
 
 ```
-yarn
+pnpm install
 ```
 
 Update dependencies:
 
 ```
-yarn update
+pnpm update
 ```
 
 Compile:
 
 ```
-yarn compile
+pnpm compile
 ```
 
 Lint:
 
 ```
-yarn lint
+pnpm lint
 ```
 
 ## Release:

@@ -28,28 +28,30 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 22
+          node-version: 26
           registry-url: https://registry.npmjs.org
 
+      - name: Install pnpm
+        run: npm install -g pnpm
+
       - name: Install dependencies
-        working-directory: ./eslint
-        run: yarn
+        run: pnpm install
 
       - name: Compile
         working-directory: ./eslint
-        run: yarn compile
+        run: pnpm compile
 
       - name: Lint
         working-directory: ./eslint
-        run: yarn lint
+        run: pnpm lint
 
       - name: Build
         working-directory: ./eslint
-        run: yarn build
+        run: pnpm build
 
       - name: Package
         working-directory: ./eslint
-        run: yarn package ${{ steps.tag.outputs.version }}
+        run: pnpm package ${{ steps.tag.outputs.version }}
 
       - name: Publish to NPM
         working-directory: ./eslint

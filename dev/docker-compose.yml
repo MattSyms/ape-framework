@@ -2,7 +2,7 @@ name: ape-framework
 
 services:
   node:
-    image: node:22
+    build: ./node
     user: node
     working_dir: /home/node/ape-framework
     command: tail -f /dev/null

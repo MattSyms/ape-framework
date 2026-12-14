@@ -1,5 +1,5 @@
 /*
- * Usage: yarn analyze
+ * Usage: pnpm analyze
  */
 import { getBaseRules } from './getBaseRules.js'
 import { getImportRules } from './getImportRules.js'

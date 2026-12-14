@@ -1,5 +1,5 @@
 /*
- * Usage: yarn package <version>
+ * Usage: pnpm package <version>
  */
 import fs from 'fs-extra'
 
