@@ -141,6 +141,16 @@ const stylisticRules: Rules<'stylistic/'> = {
             spacing: 'always',
           },
         },
+        'ImportDeclaration': {
+          multiLine: {
+            minItems: 999,
+          },
+        },
+        'ExportNamedDeclaration': {
+          singleLine: {
+            maxItems: 0,
+          },
+        },
       },
     },
   ],
