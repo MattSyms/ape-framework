@@ -1,4 +1,6 @@
-const vueRules = {
+import type { Rules } from '../Rules.js'
+
+const vueRules: Rules<'vue/'> = {
   'vue/array-bracket-newline': 'off',
   'vue/array-bracket-spacing': 'off',
   'vue/array-element-newline': 'off',

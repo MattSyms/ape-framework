@@ -129,7 +129,7 @@ Lint:
 pnpm lint
 ```
 
-## Release:
+## Release
 
 Tag stable release:
 

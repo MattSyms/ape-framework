@@ -1,7 +1,7 @@
 /*
  * Usage: pnpm package <version>
  */
-import fs from 'fs-extra'
+import fs from 'node:fs'
 
 const [version] = process.argv.slice(2)
 
@@ -9,9 +9,9 @@ if (!version) {
   throw new Error('missing argument <version>')
 }
 
-const pkg = fs.readJsonSync('package.json')
+const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
 
-fs.writeJsonSync('build/package.json', {
+fs.writeFileSync('build/package.json', JSON.stringify({
   name: 'apeframework',
   version,
   publishConfig: {
@@ -31,15 +31,14 @@ fs.writeJsonSync('build/package.json', {
   dependencies: pkg.dependencies,
   peerDependencies: pkg.peerDependencies,
   exports: {
+    './package.json': './package.json',
     './*': {
-      import: {
-        types: './dist/*.d.ts',
-        default: './dist/*.js',
-      },
+      types: './dist/*.d.ts',
+      default: './dist/*.js',
     },
   },
-}, { spaces: 2 })
+}, null, 2))
 
-fs.copySync('src', 'build/src')
-fs.copySync('../LICENSE', 'build/LICENSE')
-fs.copySync('README.md', 'build/README.md')
+fs.cpSync('src', 'build/src', { recursive: true })
+fs.copyFileSync('../LICENSE', 'build/LICENSE')
+fs.copyFileSync('README.md', 'build/README.md')
