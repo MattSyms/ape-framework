@@ -50,7 +50,7 @@ export {
 }
 ```
 
-Browser configuration:
+Vue configuration:
 
 ```js
 import { javascript } from '@apeframework/eslint/configs/javascript'
