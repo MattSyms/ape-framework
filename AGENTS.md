@@ -10,9 +10,19 @@ A pnpm workspace where each package has its own `package.json` and `node_modules
 
 ## Commands
 
-Per package: `pnpm install` (installs dependencies), `pnpm compile` (tsc typecheck), `pnpm lint` (eslint), `pnpm build` (tsc to `build/dist`), `pnpm package <version>` (generates publishable `build/`).
+Per package:
 
-Releases are tag-triggered via GitHub workflows: `framework@v*` publishes `apeframework`, `eslint@v*` publishes `@apeframework/eslint`; `v0.0.0-dev.N` tags publish under the `dev` dist-tag.
+- `pnpm install` — installs dependencies
+- `pnpm compile` — tsc typecheck
+- `pnpm lint` — eslint
+- `pnpm build` — tsc to `build/dist`
+- `pnpm package <version>` — generates publishable `build/`
+
+Releases are tag-triggered via GitHub workflows:
+
+- `framework@v*` publishes `apeframework`
+- `eslint@v*` publishes `@apeframework/eslint`
+- `v0.0.0-dev.N` tags publish under the `dev` dist-tag
 
 ## Framework
 
@@ -28,4 +38,5 @@ Releases are tag-triggered via GitHub workflows: `framework@v*` publishes `apefr
 
 ## Self-linting
 
-Both packages lint with the local eslint source, not the published package. Requires `jiti` for eslint to load the TS config. Plugin dependencies resolve from `eslint/node_modules`.
+- Lint both packages with the local eslint source, not the published package.
+- Requires `jiti` for eslint to load the TS config; plugin dependencies resolve from `eslint/node_modules`.
