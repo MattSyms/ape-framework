@@ -125,9 +125,7 @@ const vueRules: Rules<'vue/'> = {
   'vue/max-template-depth': [
     'error',
   ],
-  'vue/multi-word-component-names': [
-    'error',
-  ],
+  'vue/multi-word-component-names': 'off',
   'vue/multiline-html-element-content-newline': [
     'error',
   ],
@@ -506,9 +504,7 @@ const vueRules: Rules<'vue/'> = {
   'vue/require-default-export': [
     'error',
   ],
-  'vue/require-default-prop': [
-    'error',
-  ],
+  'vue/require-default-prop': 'off',
   'vue/require-direct-export': [
     'error',
   ],
@@ -578,9 +574,7 @@ const vueRules: Rules<'vue/'> = {
   'vue/space-in-parens': 'off',
   'vue/space-infix-ops': 'off',
   'vue/space-unary-ops': 'off',
-  'vue/static-class-names-order': [
-    'error',
-  ],
+  'vue/static-class-names-order': 'off',
   'vue/template-curly-spacing': 'off',
   'vue/this-in-template': [
     'error',
@@ -602,6 +596,7 @@ const vueRules: Rules<'vue/'> = {
   ],
   'vue/v-on-handler-style': [
     'error',
+    'inline-function',
   ],
   'vue/v-on-style': [
     'error',

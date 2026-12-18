@@ -524,9 +524,7 @@ const baseRules: Rules<''> = {
   'radix': [
     'error',
   ],
-  'require-atomic-updates': [
-    'error',
-  ],
+  'require-atomic-updates': 'off',
   'require-await': [
     'error',
   ],
