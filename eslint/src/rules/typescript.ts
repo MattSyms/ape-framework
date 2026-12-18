@@ -99,6 +99,9 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-empty-function': 'off',
   'typescript/no-empty-object-type': [
     'error',
+    {
+      allowInterfaces: 'with-single-extends',
+    },
   ],
   'typescript/no-explicit-any': 'off',
   'typescript/no-extra-non-null-assertion': [
