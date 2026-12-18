@@ -97,7 +97,9 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/no-empty-function': 'off',
-  'typescript/no-empty-object-type': 'off',
+  'typescript/no-empty-object-type': [
+    'error',
+  ],
   'typescript/no-explicit-any': 'off',
   'typescript/no-extra-non-null-assertion': [
     'error',

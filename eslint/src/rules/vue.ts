@@ -66,7 +66,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/enforce-style-attribute': [
     'error',
   ],
-  'vue/eqeqeq': 'off',
+  'vue/eqeqeq': [
+    'error',
+  ],
   'vue/first-attribute-linebreak': [
     'error',
   ],
@@ -155,8 +157,12 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-computed-properties-in-data': [
     'error',
   ],
-  'vue/no-console': 'off',
-  'vue/no-constant-condition': 'off',
+  'vue/no-console': [
+    'error',
+  ],
+  'vue/no-constant-condition': [
+    'error',
+  ],
   'vue/no-content-outside-block': [
     'error',
   ],
@@ -250,7 +256,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-empty-component-block': [
     'error',
   ],
-  'vue/no-empty-pattern': 'off',
+  'vue/no-empty-pattern': [
+    'error',
+  ],
   'vue/no-export-in-script-setup': [
     'error',
   ],
@@ -258,11 +266,15 @@ const vueRules: Rules<'vue/'> = {
     'error',
   ],
   'vue/no-extra-parens': 'off',
-  'vue/no-implicit-coercion': 'off',
+  'vue/no-implicit-coercion': [
+    'error',
+  ],
   'vue/no-import-compiler-macros': [
     'error',
   ],
-  'vue/no-irregular-whitespace': 'off',
+  'vue/no-irregular-whitespace': [
+    'error',
+  ],
   'vue/no-lifecycle-after-await': [
     'error',
   ],
@@ -272,7 +284,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-lone-template': [
     'error',
   ],
-  'vue/no-loss-of-precision': 'off',
+  'vue/no-loss-of-precision': [
+    'error',
+  ],
   'vue/no-multi-spaces': [
     'error',
   ],
@@ -288,7 +302,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-mutating-props': [
     'error',
   ],
-  'vue/no-negated-condition': 'off',
+  'vue/no-negated-condition': [
+    'error',
+  ],
   'vue/no-negated-v-if-condition': [
     'error',
   ],
@@ -371,7 +387,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-spaces-around-equal-signs-in-attribute': [
     'error',
   ],
-  'vue/no-sparse-arrays': 'off',
+  'vue/no-sparse-arrays': [
+    'error',
+  ],
   'vue/no-static-inline-styles': [
     'error',
   ],
@@ -424,7 +442,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-use-v-if-with-v-for': [
     'error',
   ],
-  'vue/no-useless-concat': 'off',
+  'vue/no-useless-concat': [
+    'error',
+  ],
   'vue/no-useless-mustaches': [
     'error',
   ],
@@ -452,7 +472,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/object-curly-newline': 'off',
   'vue/object-curly-spacing': 'off',
   'vue/object-property-newline': 'off',
-  'vue/object-shorthand': 'off',
+  'vue/object-shorthand': [
+    'error',
+  ],
   'vue/one-component-per-file': [
     'error',
   ],
@@ -484,7 +506,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/prefer-single-event-payload': [
     'error',
   ],
-  'vue/prefer-template': 'off',
+  'vue/prefer-template': [
+    'error',
+  ],
   'vue/prefer-true-attribute-shorthand': [
     'error',
   ],

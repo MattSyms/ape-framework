@@ -388,7 +388,9 @@ const baseRules: Rules<''> = {
   'no-undef': [
     'error',
   ],
-  'no-undef-init': 'off',
+  'no-undef-init': [
+    'error',
+  ],
   'no-undefined': 'off',
   'no-underscore-dangle': 'off',
   'no-unexpected-multiline': [
