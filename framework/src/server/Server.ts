@@ -27,10 +27,6 @@ class Server {
   public constructor(params: {
     host: string,
     port?: number,
-    openapi?: {
-      name?: string,
-      version?: string,
-    },
     routes: Route[],
     formats?: Format[],
     validateResponses?: boolean,
@@ -40,6 +36,11 @@ class Server {
     keepAliveTimeout?: number,
     connectionMaxUses?: number,
     bodyMaxSize?: number,
+    openapi?: {
+      enabled?: boolean,
+      name?: string,
+      version?: string,
+    },
     form?: {
       enabled?: boolean,
     },
@@ -86,18 +87,20 @@ class Server {
       return ajv.compile(schema)
     })
 
-    this.server.register(swagger, {
-      openapi: {
-        openapi: '3.1.0',
-        info: {
-          title: params.openapi?.name ?? '',
-          version: params.openapi?.version ?? '',
-        },
-      },
-    })
-
     if (params.validateResponses) {
       this.server.register(responseValidation, { ajv })
+    }
+
+    if (params.openapi?.enabled !== false) {
+      this.server.register(swagger, {
+        openapi: {
+          openapi: '3.2.0',
+          info: {
+            title: params.openapi?.name ?? '',
+            version: params.openapi?.version ?? '',
+          },
+        },
+      })
     }
 
     if (params.form?.enabled) {
