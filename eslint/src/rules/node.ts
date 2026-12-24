@@ -32,9 +32,7 @@ const nodeRules: Rules<'node/'> = {
     'error',
   ],
   'node/no-process-env': 'off',
-  'node/no-process-exit': [
-    'error',
-  ],
+  'node/no-process-exit': 'off',
   'node/no-restricted-import': 'off',
   'node/no-restricted-require': 'off',
   'node/no-sync': 'off',

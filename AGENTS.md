@@ -27,8 +27,10 @@ Releases are tag-triggered via GitHub workflows:
 ## Framework
 
 - One export per file: PascalCase for classes/types, camelCase for functions.
-- Modules `errors/` dir contains error classes for that module.
 - Modules `adapters/` dir contains pluggable implementations.
+- Modules `errors/` dir contains error classes for that module.
+- Error messages are lowercase except proper nouns and initialisms, have no trailing period, and follow `invalid <thing> "<value>": <detail>` / `failed <verb>ing <thing> "<value>": <detail>`.
+- Adapters never write to stdout/stderr; they expose optional hook params so the app decides how to log.
 
 ## ESLint config
 

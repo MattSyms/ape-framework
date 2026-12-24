@@ -1,6 +1,8 @@
-import { destination, pino } from 'pino'
+import { destination, pino, stdTimeFunctions } from 'pino'
 import { Level } from '../../Level.js'
 import { Logger } from '../../Logger.js'
+import { serializeErrors } from '../../serializeErrors.js'
+import { Severity } from '../../Severity.js'
 import { initFile } from './initFile.js'
 import type { Logger as PinoLogger } from 'pino'
 
@@ -24,11 +26,15 @@ class FileLogger extends Logger {
       enabled: params.level !== Level.OFF,
       level: params.level ?? Level.INFO,
       messageKey: 'message',
+      timestamp: stdTimeFunctions.isoTime,
+      serializers: {
+        data: serializeErrors,
+      },
       formatters: {
-        level: (label, number) => {
+        level: (label) => {
           return {
             level: label,
-            severity: number,
+            severity: Severity[label.toUpperCase() as keyof typeof Severity],
           }
         },
         bindings: () => { return {} },

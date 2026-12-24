@@ -1,36 +1,52 @@
-import { destination, pino } from 'pino'
+import { destination, pino, stdTimeFunctions } from 'pino'
 import pretty from 'pino-pretty'
+import { Format } from '../../Format.js'
 import { Level } from '../../Level.js'
 import { Logger } from '../../Logger.js'
+import { serializeErrors } from '../../serializeErrors.js'
+import { Severity } from '../../Severity.js'
 import type { Logger as PinoLogger } from 'pino'
 
-class StdioLogger extends Logger {
+class StdoutLogger extends Logger {
   private readonly logger: PinoLogger
 
   private readonly context: object | undefined
 
   public constructor(params?: {
-    pretty?: boolean,
+    format?: Format,
     level?: Level,
     context?: object,
   }) {
     super()
 
-    const stream = params?.pretty
-      ? pretty()
+    const format = params?.format ?? Format.AUTO
+
+    const prettyFormat = format === Format.PRETTY
+      || format === Format.AUTO && process.stdout.isTTY
+
+    const stream = prettyFormat
+      ? pretty({ messageKey: 'message', sync: true })
       : destination(process.stdout.fd)
 
     this.logger = pino({
       enabled: params?.level !== Level.OFF,
       level: params?.level ?? Level.INFO,
       messageKey: 'message',
+      timestamp: stdTimeFunctions.isoTime,
+      serializers: {
+        data: serializeErrors,
+      },
       formatters: {
-        level: (label, number) => {
+        level: (label) => {
+          const severity = Severity[
+            label.toUpperCase() as keyof typeof Severity
+          ]
+
           return {
             level: label,
-            ...params?.pretty
+            ...prettyFormat
               ? {}
-              : { severity: number },
+              : { severity },
           }
         },
         bindings: () => { return {} },
@@ -85,5 +101,5 @@ class StdioLogger extends Logger {
 }
 
 export {
-  StdioLogger,
+  StdoutLogger,
 }

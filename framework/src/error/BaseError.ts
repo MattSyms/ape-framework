@@ -1,7 +1,11 @@
 class BaseError extends Error {
   public constructor(message: string) {
     super(message)
-    this.name = new.target.name
+    Object.defineProperty(this, 'name', {
+      value: new.target.name,
+      writable: true,
+      configurable: true,
+    })
     Error.captureStackTrace(this, new.target)
     Object.setPrototypeOf(this, new.target.prototype)
   }

@@ -24,6 +24,7 @@ class RedisCache extends Cache {
     connectionKeepAlive?: number,
     commandTimeout?: number,
     commandMaxRetries?: number,
+    onError?: (error: Error) => void,
   }) {
     super()
 
@@ -43,6 +44,10 @@ class RedisCache extends Cache {
       keepAlive: params.connectionKeepAlive ?? 30000,
       commandTimeout: params.commandTimeout ?? 5000,
       maxRetriesPerRequest: params.commandMaxRetries ?? 3,
+    })
+
+    this.client.on('error', (error) => {
+      params.onError?.(error)
     })
 
     this.keyPrefix = params.keyPrefix === undefined
