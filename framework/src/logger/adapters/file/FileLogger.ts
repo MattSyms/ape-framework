@@ -44,27 +44,27 @@ class FileLogger extends Logger {
     this.context = params.context
   }
 
-  public trace(message: string, data?: unknown): void {
+  public trace(message: string, data?: Record<string, unknown>): void {
     this.logger.trace(this.getPayload(message, data))
   }
 
-  public debug(message: string, data?: unknown): void {
+  public debug(message: string, data?: Record<string, unknown>): void {
     this.logger.debug(this.getPayload(message, data))
   }
 
-  public info(message: string, data?: unknown): void {
+  public info(message: string, data?: Record<string, unknown>): void {
     this.logger.info(this.getPayload(message, data))
   }
 
-  public warn(message: string, data?: unknown): void {
+  public warn(message: string, data?: Record<string, unknown>): void {
     this.logger.warn(this.getPayload(message, data))
   }
 
-  public error(message: string, data?: unknown): void {
+  public error(message: string, data?: Record<string, unknown>): void {
     this.logger.error(this.getPayload(message, data))
   }
 
-  public fatal(message: string, data?: unknown): void {
+  public fatal(message: string, data?: Record<string, unknown>): void {
     this.logger.fatal(this.getPayload(message, data))
   }
 
@@ -79,7 +79,7 @@ class FileLogger extends Logger {
     })
   }
 
-  private getPayload(message: string, data?: unknown): object {
+  private getPayload(message: string, data?: Record<string, unknown>): object {
     return {
       ...this.context,
       message,
