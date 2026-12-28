@@ -1,15 +1,17 @@
+import type { Data } from './Data.js'
+
 abstract class Logger {
-  public abstract trace(message: string, data?: Record<string, unknown>): void
+  public abstract trace(message: string, data?: Data): void
 
-  public abstract debug(message: string, data?: Record<string, unknown>): void
+  public abstract debug(message: string, data?: Data): void
 
-  public abstract info(message: string, data?: Record<string, unknown>): void
+  public abstract info(message: string, data?: Data): void
 
-  public abstract warn(message: string, data?: Record<string, unknown>): void
+  public abstract warn(message: string, data?: Data): void
 
-  public abstract error(message: string, data?: Record<string, unknown>): void
+  public abstract error(message: string, data?: Data): void
 
-  public abstract fatal(message: string, data?: Record<string, unknown>): void
+  public abstract fatal(message: string, data?: Data): void
 
   public abstract close(): Promise<void>
 }

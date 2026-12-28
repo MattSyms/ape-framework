@@ -3,19 +3,20 @@ import pretty from 'pino-pretty'
 import { Format } from '../../Format.js'
 import { Level } from '../../Level.js'
 import { Logger } from '../../Logger.js'
-import { serializeErrors } from '../../serializeErrors.js'
+import { sanitizeData } from '../../sanitizeData.js'
 import { Severity } from '../../Severity.js'
+import type { Data } from '../../Data.js'
 import type { Logger as PinoLogger } from 'pino'
 
 class StdoutLogger extends Logger {
   private readonly logger: PinoLogger
 
-  private readonly context: object | undefined
+  private readonly context: Data
 
   public constructor(params?: {
     format?: Format,
     level?: Level,
-    context?: object,
+    context?: Data,
   }) {
     super()
 
@@ -33,9 +34,6 @@ class StdoutLogger extends Logger {
       level: params?.level ?? Level.INFO,
       messageKey: 'message',
       timestamp: stdTimeFunctions.isoTime,
-      serializers: {
-        data: serializeErrors,
-      },
       formatters: {
         level: (label) => {
           const severity = Severity[
@@ -53,30 +51,30 @@ class StdoutLogger extends Logger {
       },
     }, stream)
 
-    this.context = params?.context
+    this.context = sanitizeData(params?.context)
   }
 
-  public trace(message: string, data?: Record<string, unknown>): void {
+  public trace(message: string, data?: Data): void {
     this.logger.trace(this.getPayload(message, data))
   }
 
-  public debug(message: string, data?: Record<string, unknown>): void {
+  public debug(message: string, data?: Data): void {
     this.logger.debug(this.getPayload(message, data))
   }
 
-  public info(message: string, data?: Record<string, unknown>): void {
+  public info(message: string, data?: Data): void {
     this.logger.info(this.getPayload(message, data))
   }
 
-  public warn(message: string, data?: Record<string, unknown>): void {
+  public warn(message: string, data?: Data): void {
     this.logger.warn(this.getPayload(message, data))
   }
 
-  public error(message: string, data?: Record<string, unknown>): void {
+  public error(message: string, data?: Data): void {
     this.logger.error(this.getPayload(message, data))
   }
 
-  public fatal(message: string, data?: Record<string, unknown>): void {
+  public fatal(message: string, data?: Data): void {
     this.logger.fatal(this.getPayload(message, data))
   }
 
@@ -91,11 +89,11 @@ class StdoutLogger extends Logger {
     })
   }
 
-  private getPayload(message: string, data?: Record<string, unknown>): object {
+  private getPayload(message: string, data?: Data): object {
     return {
       ...this.context,
       message,
-      data,
+      ...sanitizeData(data),
     }
   }
 }
