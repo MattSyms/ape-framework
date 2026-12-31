@@ -136,6 +136,9 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-meaningless-void-operator': [
     'error',
   ],
+  'typescript/no-misleading-return-type': [
+    'error',
+  ],
   'typescript/no-misused-new': [
     'error',
   ],
@@ -193,6 +196,9 @@ const typescriptRules: Rules<'typescript/'> = {
   'typescript/no-unnecessary-template-expression': [
     'error',
   ],
+  'typescript/no-unnecessary-type-annotations': [
+    'error',
+  ],
   'typescript/no-unnecessary-type-arguments': [
     'error',
   ],
@@ -225,9 +231,18 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/no-unsafe-member-access': 'off',
+  'typescript/no-unsafe-never': [
+    'error',
+  ],
+  'typescript/no-unsafe-operand': [
+    'error',
+  ],
   'typescript/no-unsafe-return': 'off',
   'typescript/no-unsafe-type-assertion': 'off',
   'typescript/no-unsafe-unary-minus': [
+    'error',
+  ],
+  'typescript/no-unused-destructure-type-properties': [
     'error',
   ],
   'typescript/no-unused-expressions': [
@@ -267,6 +282,9 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/prefer-as-const': [
+    'error',
+  ],
+  'typescript/prefer-at': [
     'error',
   ],
   'typescript/prefer-destructuring': 'off',
@@ -324,6 +342,10 @@ const typescriptRules: Rules<'typescript/'> = {
     'error',
   ],
   'typescript/require-await': 'off',
+  'typescript/require-types-exports': 'off',
+  'typescript/restrict-comparison-operands': [
+    'error',
+  ],
   'typescript/restrict-plus-operands': [
     'error',
   ],

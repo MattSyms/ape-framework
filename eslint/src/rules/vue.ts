@@ -238,6 +238,9 @@ const vueRules: Rules<'vue/'> = {
   'vue/no-deprecated-vue-config-keycodes': [
     'error',
   ],
+  'vue/no-dollar-el': [
+    'error',
+  ],
   'vue/no-dupe-keys': [
     'error',
   ],
